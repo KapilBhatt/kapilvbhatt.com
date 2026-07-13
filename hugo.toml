@@ -1,7 +1,6 @@
 baseURL = "https://kapilvbhatt.com/"
 languageCode = "en-us"
 title = "Neophyte Investor"
-theme = ""
 
 [params]
   author = "Kapil Bhatt"
