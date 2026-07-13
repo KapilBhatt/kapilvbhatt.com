@@ -1,0 +1,38 @@
+baseURL = "https://kapilvbhatt.com/"
+languageCode = "en-us"
+title = "Neophyte Investor"
+theme = ""
+
+[params]
+  author = "Kapil Bhatt"
+  description = "Collection of insightful articles and musings on investing, life, and everything in between."
+  tagline = "Investing, Life, and Everything In Between"
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menus.main]]
+    name = "Articles of the Week"
+    url = "/articles-of-the-week/"
+    weight = 2
+  [[menus.main]]
+    name = "Musings"
+    url = "/musings/"
+    weight = 3
+  [[menus.main]]
+    name = "OPM"
+    url = "/opm/"
+    weight = 4
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[outputs]
+  home = ["HTML"]
+
+[pagination]
+  pagerSize = 20

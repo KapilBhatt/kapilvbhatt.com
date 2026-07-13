@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+  {{ with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
+</div>
+
+<ul class="post-list">
+  {{ range .Paginator.Pages }}
+  <li class="post-item">
+    <a href="{{ .RelPermalink }}">
+      <div class="post-item-title">{{ .Title }}</div>
+      <div class="post-item-date">{{ .Date.Format "January 2, 2006" }}</div>
+      {{ with .Params.summary }}<div class="post-item-summary">{{ . }}</div>{{ end }}
+    </a>
+  </li>
+  {{ end }}
+</ul>
+
+{{ template "_internal/pagination.html" . }}
+{{ end }}

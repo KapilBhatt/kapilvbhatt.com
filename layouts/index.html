@@ -1,0 +1,40 @@
+{{ define "main" }}
+<section class="home-intro">
+  <h1>Neophyte Investor</h1>
+  <p>{{ .Site.Params.tagline }}</p>
+</section>
+
+{{ $articles := where .Site.RegularPages "Section" "articles-of-the-week" }}
+{{ with $articles }}
+<section class="home-section">
+  <div class="section-label">Latest Reads</div>
+  <ul class="post-list">
+    {{ range first 5 . }}
+    <li class="post-item">
+      <a href="{{ .RelPermalink }}">
+        <div class="post-item-title">{{ .Title }}</div>
+        <div class="post-item-date">{{ .Date.Format "January 2, 2006" }}</div>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+{{ $musings := where .Site.RegularPages "Section" "musings" }}
+{{ with $musings }}
+<section class="home-section">
+  <div class="section-label">Recent Musings</div>
+  <ul class="post-list">
+    {{ range first 5 . }}
+    <li class="post-item">
+      <a href="{{ .RelPermalink }}">
+        <div class="post-item-title">{{ .Title }}</div>
+        <div class="post-item-date">{{ .Date.Format "January 2, 2006" }}</div>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

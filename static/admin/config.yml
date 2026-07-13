@@ -1,0 +1,51 @@
+backend:
+  name: github
+  repo: KapilBhatt/kapilvbhatt.com
+  branch: main
+
+media_folder: static/images
+public_folder: /images
+
+collections:
+  - name: articles-of-the-week
+    label: "Articles of the Week"
+    folder: content/articles-of-the-week
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}"
+    sort: "date:desc"
+    fields:
+      - { label: "Title", name: "title", widget: "string", default: "Week of " }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Links & Notes", name: "body", widget: "markdown" }
+
+  - name: musings
+    label: "Musings"
+    folder: content/musings
+    create: true
+    slug: "{{slug}}"
+    sort: "date:desc"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: opm
+    label: "OPM"
+    folder: content/opm
+    create: true
+    slug: "{{slug}}"
+    sort: "date:desc"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: pages
+    label: "Pages"
+    files:
+      - label: "Home"
+        name: "home"
+        file: "content/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
