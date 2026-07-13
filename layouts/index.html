@@ -1,13 +1,17 @@
 {{ define "main" }}
 <section class="home-intro">
-  <h1>Neophyte Investor</h1>
-  <p>{{ .Site.Params.tagline }}</p>
+  <h1>Kapil Bhatt</h1>
+  <p class="home-tagline">{{ .Site.Params.tagline }}</p>
+  <p class="home-bio">Welcome to my corner of the internet. I collect articles worth reading, write notes on books that shaped my thinking, and occasionally share my own reflections on money, meaning, and the art of living well.</p>
 </section>
 
 {{ $articles := where .Site.RegularPages "Section" "articles-of-the-week" }}
 {{ with $articles }}
 <section class="home-section">
-  <div class="section-label">Latest Reads</div>
+  <div class="section-header">
+    <div class="section-label">Weekly Reads</div>
+    <a href="/articles-of-the-week/" class="section-link">View all &rarr;</a>
+  </div>
   <ul class="post-list">
     {{ range first 5 . }}
     <li class="post-item">
@@ -24,7 +28,10 @@
 {{ $musings := where .Site.RegularPages "Section" "musings" }}
 {{ with $musings }}
 <section class="home-section">
-  <div class="section-label">Recent Musings</div>
+  <div class="section-header">
+    <div class="section-label">Musings</div>
+    <a href="/musings/" class="section-link">View all &rarr;</a>
+  </div>
   <ul class="post-list">
     {{ range first 5 . }}
     <li class="post-item">

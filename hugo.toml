@@ -1,11 +1,11 @@
 baseURL = "https://kapilvbhatt.com/"
 languageCode = "en-us"
-title = "Neophyte Investor"
+title = "Kapil Bhatt"
 
 [params]
   author = "Kapil Bhatt"
-  description = "Collection of insightful articles and musings on investing, life, and everything in between."
-  tagline = "Investing, Life, and Everything In Between"
+  description = "Curated reading, book notes, and reflections on investing, money, and living well."
+  tagline = "Reading, reflecting, investing."
 
 [menus]
   [[menus.main]]
@@ -13,7 +13,7 @@ title = "Neophyte Investor"
     url = "/"
     weight = 1
   [[menus.main]]
-    name = "Articles of the Week"
+    name = "Weekly Reads"
     url = "/articles-of-the-week/"
     weight = 2
   [[menus.main]]
