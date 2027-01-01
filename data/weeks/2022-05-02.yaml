@@ -1,0 +1,9 @@
+date: 2022-05-02
+articles:
+  - text: "The only key to your [financial freedom](http://www.streetsmartfinance.org/2013/02/)"
+    category: personal-finance
+  - text: "Choose your [status](https://ofdollarsanddata.com/choose-your-status-game-wisely/) game wisely"
+    category: status-and-envy
+  - text: "Being an [average investor](https://tonyisola.com/2022/03/mediocrity-is-a-strategy/) might not be a bad strategy"
+    category: investing
+    hide: index investing

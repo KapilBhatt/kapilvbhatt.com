@@ -1,70 +1,51 @@
 # kapilvbhatt.com
 
-Personal website — Hugo + Decap CMS, deployed on Cloudflare Pages.
+A Hugo site with no theme and no dependencies. Cloudflare Pages builds `main`
+with `hugo` (version 0.147.1) and serves `public`, the same settings as before.
 
-## Setup (one-time)
+| What | Where |
+| --- | --- |
+| Articles | `data/weeks/`, one file per week |
+| Subjects: names, order, merges, what is hidden | `data/categories.yaml` |
+| My posts, one Markdown file each | `content/posts/` |
+| Homepage words | `layouts/index.html` |
+| Links at the top and bottom | `hugo.toml` |
+| Redirects from the old addresses | `static/_redirects` |
 
-### 1. Push to GitHub
+## Add articles
 
-Create a new repo `kapilvbhatt.com` on GitHub, then:
+The week in the file name is only for filing. Visitors never see it, and the
+order on a page has nothing to do with it. Copy a file in `data/weeks`, name it
+after the Monday, and edit it:
 
-```bash
-cd kapilvbhatt.com
-git init
-git add .
-git commit -m "Initial site"
-git remote add origin https://github.com/YOUR_USERNAME/kapilvbhatt.com.git
-git branch -M main
-git push -u origin main
+```yaml
+date: 2026-12-21
+articles:
+  - text: "The [problem](https://example.com/article) is you"
+    category: mental-resilience
 ```
 
-### 2. Connect Cloudflare Pages
+`hide: reason` under an article keeps it in the data but off the site, for
+example `hide: listed twice`. Delete that line to bring the article back.
 
-1. Go to [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create**
-2. Select **Connect to Git** → pick your `kapilvbhatt.com` repo
-3. Build settings:
-   - **Framework preset**: Hugo
-   - **Build command**: `hugo`
-   - **Build output directory**: `public`
-   - **Environment variable**: `HUGO_VERSION` = `0.147.1`
-4. Click **Save and Deploy**
+## Add a post
 
-### 3. Connect your domain
+`content/posts/2026-12-21-short-name.md`:
 
-1. In Cloudflare Pages project → **Custom domains** → Add `kapilvbhatt.com`
-2. Since the domain is already on Cloudflare Registrar, DNS is configured automatically
-
-### 4. Enable Decap CMS (browser editor)
-
-1. Go to GitHub → Settings → Developer Settings → OAuth Apps → New
-2. App name: `Decap CMS`
-3. Homepage URL: `https://kapilvbhatt.com`
-4. Callback URL: `https://api.netlify.com/auth/done`
-5. Copy the Client ID and Client Secret
-6. Go to [app.netlify.com](https://app.netlify.com) → create a free site (just for OAuth)
-7. Site settings → Access control → OAuth → Install provider → GitHub
-8. Paste your Client ID and Secret
-9. Update `static/admin/config.yml`: replace `YOUR_GITHUB_USERNAME` with your GitHub username
-
-Now visit `https://kapilvbhatt.com/admin` to manage content via browser.
-
-## Content migration
-
-The `migrate_articles.py` script converts your WordPress "Articles of the Week"
-into individual weekly posts. Your Musings and OPM content should be manually
-copied as individual .md files into `content/musings/` and `content/opm/`.
-
-## Adding content (ongoing)
-
-**Via browser**: Go to `kapilvbhatt.com/admin`, click the section, click "New",
-write your content, and hit Publish. Done.
-
-**Via file**: Create a new .md file in the appropriate `content/` folder,
-commit and push. Cloudflare auto-deploys.
-
-## Local development (optional)
-
-```bash
-hugo server -D
-# Site available at http://localhost:1313
+```markdown
+---
+title: A short title
+date: 2026-12-21
+---
+The whole post.
 ```
+
+Each post gets its own page with its full text. The lines that point to LinkedIn on
+the homepage and the My posts page show only while this folder has no posts.
+
+## Clean up the subjects
+
+- Rename, merge or hide: edit `data/categories.yaml`; the comments there say how.
+- Move one article: change `category` in its week's file.
+- Move many: `python3 tools/categories.py export articles.csv`, edit the
+  category column, then `python3 tools/categories.py apply articles.csv`.

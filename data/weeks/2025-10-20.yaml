@@ -1,0 +1,10 @@
+date: 2025-10-20
+articles:
+  - text: "Are you a [stock or a bond](https://mailchi.mp/safalniveshak/are-you-stock-or-bond)?"
+    category: personal-finance
+  - text: "The [illusion](https://www.acadian-asset.com/investment-insights/owenomics/the-illusion-of-compound-returns) of compound returns"
+    category: investing
+    hide: index investing
+  - text: "A bad investment advice is to be [highly concentrated](https://www.acadian-asset.com/investment-insights/owenomics/buffetts-bad-advice)"
+    category: investing
+    hide: index investing

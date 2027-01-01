@@ -1,0 +1,9 @@
+date: 2022-05-23
+articles:
+  - text: "Pleasurable investing is an [oxymoron](https://tonyisola.com/2022/04/portfolio-pain-isnt-a-four-letter-word/)"
+    category: investing
+  - text: "How to win any [arguments](https://fortune.com/2019/06/11/stock-market-how-to-win-arguments/) about the stock market"
+    category: investing
+  - text: "The goal of an investor isn’t to achieve the best percentage return. [The goal](https://www.youngmoney.co/p/new-definition-alpha) is to make money over time"
+    category: investing
+    hide: index investing

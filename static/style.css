@@ -1,0 +1,89 @@
+@font-face{font-family:"Young Serif";font-display:swap;src:url(fonts/young-serif.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#fff;--ink:#12292e;--soft:#55686c;--line:#dbe3e2;--link:#a8321f;--wall:#1d5560;--peach:#fbe0c8;--btn:#1d5560;--btn-ink:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d2126;--ink:#eef3f1;--soft:#a5b8ba;--line:#26424a;--link:#ff9d8a;--wall:#173f48;--peach:#16343b;--btn:#fbe0c8;--btn-ink:#12292e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d2126;--ink:#eef3f1;--soft:#a5b8ba;--line:#26424a;--link:#ff9d8a;--wall:#173f48;--peach:#16343b;--btn:#fbe0c8;--btn-ink:#12292e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.name{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,56px);line-height:1.05}
+h2{font-size:30px;line-height:1.15}
+h3{font-size:22px;line-height:1.25}
+p{margin:0}
+ul{list-style:none;margin:0;padding:0}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:10px;z-index:2}
+.band{padding-left:max(20px,calc((100vw - 1120px)/2));padding-right:max(20px,calc((100vw - 1120px)/2))}
+
+.top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;background:#1d5560;color:#fff;min-height:58px}
+.top a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.home .top{background:none;justify-content:flex-start}.home .top .name{display:none}
+.home .hero{margin-top:-58px;padding-top:58px}
+.name{font-size:20px}
+.top nav{display:flex;gap:20px;flex:none}
+.top nav a[aria-current],.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+
+.hero{position:relative;overflow:hidden;background:#1d5560;color:#fff}
+.hello{position:relative;z-index:1;padding-top:26px}
+.hello h1{font-size:clamp(50px,7vw,76px);line-height:1}
+.hello p{font-size:20px;line-height:1.45;margin-top:16px;max-width:27em}
+.room{position:relative;height:clamp(330px,52vw,460px);margin-top:4px}
+.scene{position:absolute;right:0;bottom:0;height:100%;width:auto;aspect-ratio:3/2;overflow:visible;display:block}
+
+.own{background:var(--peach);padding-top:36px;padding-bottom:38px}
+.own>p{margin-top:10px;font-size:19px;max-width:32em}
+.more{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;margin-top:8px;background:var(--btn);color:var(--btn-ink);font-size:17px;font-weight:600;text-decoration:none;border-radius:6px}
+.lessons{padding-top:40px}
+.subjects{margin-top:18px}
+.subjects li{border-top:1px solid var(--line)}
+.subjects a{display:block;padding:13px 0 14px;color:var(--ink);text-decoration:none}
+.subjects b{display:block;font:400 23px/1.25 "Young Serif",Georgia,serif}
+.subjects span{display:block;font-size:16px;line-height:1.4;color:var(--soft);margin-top:2px}
+.subjects a:hover b{color:var(--link)}
+
+.head{padding-top:32px;padding-bottom:22px}
+.head p{margin-top:10px;font-size:19px;max-width:34em}
+.find{margin-top:18px;max-width:560px}
+label{display:block;font-weight:600;margin-bottom:5px}
+input{font:17px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px;min-height:50px;padding:0 14px;width:100%}
+#pick .subjects{margin-top:0}
+.group{padding-bottom:30px}.group h2{font-size:24px;padding-bottom:10px}
+.list li{position:relative;border-top:1px solid var(--line);padding:14px 0}
+.list p{font-size:18px;line-height:1.4;max-width:42em}
+.list a{font-weight:600}
+.list a::after{content:"";position:absolute;inset:0}
+.list li:hover a{text-decoration-thickness:2px}
+small{display:block;font-size:15px;color:var(--soft);margin-top:2px;overflow-wrap:anywhere}
+.others{padding-top:34px}
+.others p{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}
+.others a{display:inline-flex;align-items:center;min-height:46px;font-size:18px}
+
+.cards{display:grid;gap:22px;margin-top:18px}
+.card{position:relative;background:var(--bg);border-radius:8px;padding:18px 20px}
+.card a{color:inherit;text-decoration:none}.card a::after{content:"";position:absolute;inset:0}
+.card p{margin-top:6px}
+.prose{padding-top:32px}
+.prose>*{max-width:38em}
+.prose p{margin-top:1em;white-space:pre-line}
+.prose .when{margin-top:8px;color:var(--soft)}
+
+footer{margin-top:52px;padding-top:20px;padding-bottom:26px;background:var(--wall);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px}
+footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
+
+@media(min-width:760px){
+  .lessons{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px}
+  .lessons .subjects{margin-top:0}
+  #pick .subjects{max-width:680px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1100px){
+  .hero{height:640px}
+  .hello{padding-top:110px}
+  .hello h1,.hello p{max-width:440px}
+  .room{position:absolute;inset:0;height:auto;margin:0}
+}
+.prose ul,.prose ol{margin:0 0 1em;padding-left:1.4em;list-style:disc}.prose ol{list-style:decimal}

@@ -1,47 +1,23 @@
 {{ define "main" }}
-<section class="home-intro">
-  <h1>Kapil Bhatt</h1>
-  <p class="home-tagline">{{ .Site.Params.tagline }}</p>
-  <p class="home-bio">Welcome to my corner of the internet. I collect articles worth reading, write notes on books that shaped my thinking, and occasionally share my own reflections on money, meaning, and the art of living well.</p>
-</section>
-
-{{ $articles := where .Site.RegularPages "Section" "articles-of-the-week" }}
-{{ with $articles }}
-<section class="home-section">
-  <div class="section-header">
-    <div class="section-label">Weekly Reads</div>
-    <a href="/articles-of-the-week/" class="section-link">View all &rarr;</a>
+<div class="hero">
+  <div class="band hello">
+    <h1>Kapil Bhatt</h1>
+    <p>Welcome to my corner of the internet. This is where I share my reflections on money, meaning and the art of living well.</p>
   </div>
-  <ul class="post-list">
-    {{ range first 5 . }}
-    <li class="post-item">
-      <a href="{{ .RelPermalink }}">
-        <div class="post-item-title">{{ .Title }}</div>
-        <div class="post-item-date">{{ .Date.Format "January 2, 2006" }}</div>
-      </a>
-    </li>
-    {{ end }}
-  </ul>
+  <div class="room">{{ partial "scene.svg" . | safeHTML }}</div>
+</div>
+<section class="band own">
+  <h2>My posts</h2>
+{{- with first 4 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  <div class="cards">{{ range . }}{{ partial "post.html" . }}{{ end }}</div>
+  <p><a class="more" href="/posts/">All my posts</a></p>
+{{- else }}{{/* shows only while there are no posts */}}
+  <p>I share what I’m thinking about on LinkedIn.</p>
+  <p><a class="more" href="https://www.linkedin.com/in/bhattkapil/">Read my posts on LinkedIn</a></p>
+{{- end }}
 </section>
-{{ end }}
-
-{{ $musings := where .Site.RegularPages "Section" "musings" }}
-{{ with $musings }}
-<section class="home-section">
-  <div class="section-header">
-    <div class="section-label">Musings</div>
-    <a href="/musings/" class="section-link">View all &rarr;</a>
-  </div>
-  <ul class="post-list">
-    {{ range first 5 . }}
-    <li class="post-item">
-      <a href="{{ .RelPermalink }}">
-        <div class="post-item-title">{{ .Title }}</div>
-        <div class="post-item-date">{{ .Date.Format "January 2, 2006" }}</div>
-      </a>
-    </li>
-    {{ end }}
-  </ul>
+<section class="band lessons">
+  <h2>Timeless Ideas</h2>
+  {{ partial "subjects.html" "" }}
 </section>
-{{ end }}
 {{ end }}

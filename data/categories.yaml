@@ -1,0 +1,16 @@
+# The subjects, in the order they are listed. This is the one place to
+# rename, reorder, merge or hide them.
+#
+# To rename: change "name". The id is the page's address, so leave it alone
+#   once the site is live.
+# To merge: add an id to another subject's "also" list. To undo a merge, take
+#   it out of the list and give it a line of its own. No article needs editing.
+# To take a subject off the site: hidden: true. Its articles stay in the data.
+- { id: living-well, name: Living Well, also: [life-and-time, happiness, family-and-friends], about: "Happiness, family and how you spend your time." }
+- { id: mental-resilience, name: Mental Resilience, also: [mindset], about: "Worry, setbacks, courage and letting go." }
+- { id: decision-making, name: Decision Making, also: [thinking], about: "Bias, luck, judgement and mental models." }
+- { id: career, name: Career, also: [work-and-goals], about: "Work, ambition, goals and getting things done." }
+- { id: rethinking-wealth, name: Rethinking Wealth, also: [wealth-and-enough, status-and-envy], about: "Why more money isn’t always the answer." }
+- { id: personal-finance, name: Personal Finance, about: "Saving, spending, debt and everyday money choices." }
+- { id: investing, name: Investing, also: [markets-and-risk], about: "Markets, risk and thinking long term." }
+- { id: business-and-tech, name: Business and tech, hidden: true }

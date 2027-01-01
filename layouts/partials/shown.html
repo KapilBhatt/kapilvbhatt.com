@@ -1,0 +1,3 @@
+{{- /* the subjects a visitor can see */ -}}
+{{- $out := slice -}}{{- range site.Data.categories }}{{ if not .hidden }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return $out -}}

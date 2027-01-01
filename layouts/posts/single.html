@@ -1,0 +1,8 @@
+{{ define "main" }}
+<article class="band prose">
+  <h1>{{ .Title }}</h1>
+  <p class="when"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+  {{ .Content }}
+  <p><a class="more" href="/posts/">All my posts</a></p>
+</article>
+{{ end }}

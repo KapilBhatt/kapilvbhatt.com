@@ -1,0 +1,9 @@
+date: 2023-06-05
+articles:
+  - text: "The clock is [ticking](https://rationalflaneur.com/clock-is-ticking-it-doesnt-tick-backwards/) and it does not tick backward"
+    category: life-and-time
+  - text: "In investing, simple [beats](https://www.safalniveshak.com/simple-beats-complex-in-investing/) complex"
+    category: investing
+    hide: index investing
+  - text: "What if you run out of [life?](https://www.1500days.com/what-if-you-run-out-of-life/)"
+    category: life-and-time

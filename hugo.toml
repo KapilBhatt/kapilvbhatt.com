@@ -1,37 +1,32 @@
 baseURL = "https://kapilvbhatt.com/"
-languageCode = "en-us"
+languageCode = "en"
 title = "Kapil Bhatt"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+# A post dated today in India can still be "tomorrow" on the build server.
+buildFuture = true
 
 [params]
-  author = "Kapil Bhatt"
-  description = "Curated reading, book notes, and reflections on investing, money, and living well."
-  tagline = "Reading, reflecting, investing."
+  description = "The personal site of Kapil Bhatt: reflections on money, meaning and the art of living well."
 
-[menus]
-  [[menus.main]]
-    name = "Home"
-    url = "/"
-    weight = 1
-  [[menus.main]]
-    name = "Weekly Reads"
-    url = "/articles-of-the-week/"
-    weight = 2
-  [[menus.main]]
-    name = "Musings"
-    url = "/musings/"
-    weight = 3
-  [[menus.main]]
-    name = "OPM"
-    url = "/opm/"
-    weight = 4
+# The links at the top and bottom of every page, in order.
+# bottomOnly keeps a link out of the top.
+# To add one, copy a block and change the name, address and weight.
+[[menus.main]]
+  name = "My posts"
+  pageRef = "/posts"
+  weight = 10
+[[menus.main]]
+  name = "Articles"
+  pageRef = "/articles"
+  weight = 20
+[[menus.main]]
+  name = "LinkedIn"
+  url = "https://www.linkedin.com/in/bhattkapil/"
+  weight = 90
+  [menus.main.params]
+    bottomOnly = true
 
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
-
-[outputs]
-  home = ["HTML"]
-
-[pagination]
-  pagerSize = 20
+[markup.goldmark.extensions]
+  typographer = false
+  linkify = false

@@ -1,3 +1,3 @@
 ---
-title: "Neophyte Investor"
+title: Kapil Bhatt
 ---
