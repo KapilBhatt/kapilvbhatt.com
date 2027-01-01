@@ -7,7 +7,7 @@ enableRobotsTXT = true
 buildFuture = true
 
 [params]
-  description = "The personal site of Kapil Bhatt: reflections on money, meaning and the art of living well."
+  description = "Welcome to my corner of the internet. My thoughts on money, investing, and living well, and timeless ideas I return to."
 
 # The links at the top and bottom of every page, in order.
 # bottomOnly keeps a link out of the top.
