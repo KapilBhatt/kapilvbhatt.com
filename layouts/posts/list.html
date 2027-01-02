@@ -1,7 +1,0 @@
-{{ define "main" }}
-<div class="band head"><h1>My posts</h1>
-{{- if .RegularPages }}<p>Things I’ve written, newest first.</p></div>
-<div class="band cards">{{ range .RegularPages.ByDate.Reverse }}{{ partial "post.html" . }}{{ end }}</div>
-{{- else }}<p>I share what I’m thinking about on LinkedIn. <a href="https://www.linkedin.com/in/bhattkapil/">Read my posts there</a>.</p></div>
-{{- end }}
-{{ end }}

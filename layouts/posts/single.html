@@ -1,8 +1,15 @@
 {{ define "main" }}
+{{- $all := slice }}{{ $in := dict }}
+{{- range partialCached "myposts.html" . }}{{ $s := . }}{{ range .pages }}{{ $all = $all | append . }}{{ if eq .RelPermalink $.RelPermalink }}{{ $in = $s }}{{ end }}{{ end }}{{ end }}
+{{- $n := len $all }}{{ $at := 0 }}{{ range $i, $p := $all }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $at = $i }}{{ end }}{{ end -}}
 <article class="band prose">
-  <h1>{{ .Title }}</h1>
-  <p class="when"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+  {{ with .Title }}<h1>{{ . }}</h1>{{ end }}
+  {{ with $in.name }}<p class="in"><a href="/#{{ $in.id }}">{{ . }}</a></p>{{ end }}
   {{ .Content }}
-  <p><a class="more" href="/posts/">All my posts</a></p>
 </article>
+<nav class="band" aria-label="More of my writing"><div class="turn">
+  {{ with index $all (mod (add $at (sub $n 1)) $n) }}<a href="{{ .RelPermalink }}"><span>Previous</span> {{ partial "name.html" . }}</a>{{ end }}
+  {{ with index $all (mod (add $at 1) $n) }}<a href="{{ .RelPermalink }}"><span>Next</span> {{ partial "name.html" . }}</a>{{ end }}
+  <p><a class="more" href="/">All my writing</a></p>
+</div></nav>
 {{ end }}

@@ -1,3 +1,5 @@
 ---
-title: My posts
+title: Writing
+build:
+  render: never
 ---

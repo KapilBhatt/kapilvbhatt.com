@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $t := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+{{- $t := cond .IsHome site.Title (printf "%s | %s" (partial "name.html" .) site.Title) }}
 {{- $d := .Params.description | default site.Params.description }}
 <title>{{ $t }}</title>
 <meta name="description" content="{{ $d }}">
@@ -21,19 +21,25 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top band">
   <a class="name" href="/">{{ site.Title }}</a>
-  <nav aria-label="Main">
-  {{- range site.Menus.main }}{{ if not .Params.bottomOnly }}
-    <a href="{{ .URL }}"{{ with .Page }}{{ if eq .Section $.Section }} aria-current="page"{{ end }}{{ end }}>{{ .Name }}</a>
-  {{- end }}{{ end }}
-  </nav>
+  {{- with site.Menus.main }}
+  <nav aria-label="Main">{{ range . }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</nav>
+  {{- end }}
 </header>
 <main id="main">
 {{ block "main" . }}{{ end }}
 </main>
-<footer class="band">
-  <p class="name">{{ site.Title }}</p>
-  <p>{{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a> {{ end }}</p>
-</footer>
+{{- $to := site.Params.subscribe.action }}{{ if and (not $to) hugo.IsDevelopment }}{{ $to = "#" }}{{ end }}
+{{ with $to -}}
+<section class="join"><div class="band">
+  <h2>Get new posts by email</h2>
+  <p>I don’t write on a schedule. You’ll hear from me only when there’s something new.</p>
+  <form action="{{ . }}" method="post">
+    <label for="email">Your email</label>
+    <div><input id="email" type="email" name="{{ site.Params.subscribe.field }}" autocomplete="email" required><button>Subscribe</button></div>
+  </form>
+</div></section>
+{{- end }}
+<footer class="band"><p class="name"><a href="/">{{ site.Title }}</a></p></footer>
 {{ block "script" . }}{{ end }}
 </body>
 </html>

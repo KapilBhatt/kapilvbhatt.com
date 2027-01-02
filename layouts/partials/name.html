@@ -1,0 +1,1 @@
+{{- return (.Title | default (.Plain | htmlUnescape | truncate 60 | strings.TrimSpace)) -}}

@@ -7,55 +7,23 @@ media_folder: static/images
 public_folder: /images
 
 collections:
-  - name: weeks
-    label: "Articles of the week"
-    label_singular: "Week"
-    folder: data/weeks
-    extension: yaml
-    format: yaml
-    create: true
-    identifier_field: date
-    slug: "{{fields.date}}"
-    summary: "Week of {{date}}"
-    sortable_fields: [date]
-    fields:
-      - { label: "Week starting", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-      - label: "Articles"
-        name: "articles"
-        widget: "list"
-        summary: "{{fields.text}}"
-        fields:
-          - { label: "Line", name: "text", widget: "string", hint: "Write the sentence and link the key words: The [problem](https://...) is you" }
-          - { label: "Keep off the site, because", name: "hide", widget: "string", required: false }
-          - label: "Subject"
-            name: "category"
-            widget: "select"
-            options:
-              - { label: "Living Well", value: "living-well" }
-              - { label: "Mental Resilience", value: "mental-resilience" }
-              - { label: "Decision Making", value: "decision-making" }
-              - { label: "Career", value: "career" }
-              - { label: "Rethinking Wealth", value: "rethinking-wealth" }
-              - { label: "Personal Finance", value: "personal-finance" }
-              - { label: "Investing", value: "investing" }
-              - { label: "Living Well (life-and-time)", value: "life-and-time" }
-              - { label: "Living Well (happiness)", value: "happiness" }
-              - { label: "Living Well (family-and-friends)", value: "family-and-friends" }
-              - { label: "Mental Resilience (mindset)", value: "mindset" }
-              - { label: "Decision Making (thinking)", value: "thinking" }
-              - { label: "Career (work-and-goals)", value: "work-and-goals" }
-              - { label: "Rethinking Wealth (wealth-and-enough)", value: "wealth-and-enough" }
-              - { label: "Rethinking Wealth (status-and-envy)", value: "status-and-envy" }
-              - { label: "Investing (markets-and-risk)", value: "markets-and-risk" }
-              - { label: "Business and tech (off the site)", value: "business-and-tech" }
-
   - name: posts
-    label: "My posts"
+    label: "My writing"
     label_singular: "Post"
     folder: content/posts
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug: "{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - label: "Subject"
+        name: "subject"
+        widget: "select"
+        options:
+          - { label: "Living Well", value: "living-well" }
+          - { label: "Mental Resilience", value: "mental-resilience" }
+          - { label: "Decision Making", value: "decision-making" }
+          - { label: "Rethinking Wealth", value: "rethinking-wealth" }
+          - { label: "Personal Finance", value: "personal-finance" }
+          - { label: "Investing", value: "investing" }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, hint: "Never shown on the site. It only puts newer posts first." }
       - { label: "Body", name: "body", widget: "markdown" }

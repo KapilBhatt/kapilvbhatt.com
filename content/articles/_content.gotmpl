@@ -1,4 +1,0 @@
-{{- /* one page per subject in data/categories.yaml */ -}}
-{{- range .Site.Data.categories -}}
-  {{- if not .hidden }}{{ $.AddPage (dict "kind" "page" "path" .id "title" .name "params" (dict "cat" . "description" .about)) }}{{ end -}}
-{{- end -}}

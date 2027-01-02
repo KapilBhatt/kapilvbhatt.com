@@ -1,6 +1,0 @@
-{{ define "main" }}
-{{- $c := .Params.cat -}}
-<div class="band head"><h1>{{ $c.name }}</h1><p>{{ $c.about }}</p></div>
-<div class="band"><ul class="list">{{ range where (partialCached "articles.html" .) "id" $c.id }}{{ partial "row.html" . }}{{ end }}</ul></div>
-<nav class="band others" aria-label="Other subjects"><h2>Other subjects</h2><p>{{ range partial "shown.html" . }}{{ if ne .id $c.id }}<a href="/articles/{{ .id }}/">{{ .name }}</a> {{ end }}{{ end }}</p></nav>
-{{ end }}

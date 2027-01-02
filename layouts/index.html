@@ -2,22 +2,11 @@
 <div class="hero">
   <div class="band hello">
     <h1>Kapil Bhatt</h1>
-    <p>Welcome to my corner of the internet. My thoughts on money, investing, and living well, and timeless ideas I return to.</p>
+    <p>Welcome to my corner of the internet. My thoughts on living well, resilience, decisions, and money: managing it, investing it, and knowing what’s enough.</p>
   </div>
   <div class="room">{{ partial "scene.svg" . | safeHTML }}</div>
 </div>
-<section class="band own">
-  <h2>My posts</h2>
-{{- with first 4 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
-  <div class="cards">{{ range . }}{{ partial "post.html" . }}{{ end }}</div>
-  <p><a class="more" href="/posts/">All my posts</a></p>
-{{- else }}{{/* shows only while there are no posts */}}
-  <p>I share what I’m thinking about on LinkedIn.</p>
-  <p><a class="more" href="https://www.linkedin.com/in/bhattkapil/">Read my posts on LinkedIn</a></p>
-{{- end }}
-</section>
-<section class="band lessons">
-  <h2>Timeless Ideas</h2>
-  {{ partial "subjects.html" "" }}
-</section>
+<div class="band titles">{{ range partialCached "myposts.html" . }}<section id="{{ .id }}"><h2>{{ .name }}</h2>
+<ul>{{ range .pages }}<li><a href="{{ .RelPermalink }}">{{ partial "name.html" . }}</a></li>{{ end }}</ul></section>
+{{ end }}</div>
 {{ end }}

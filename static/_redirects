@@ -1,6 +1,9 @@
-/articles-of-the-week /articles/ 301
-/articles-of-the-week/* /articles/ 301
-/musings /posts/ 302
-/musings/* /posts/ 302
+/posts / 301
+/musings / 302
+/musings/* / 302
+/articles / 302
+/articles/* / 302
+/articles-of-the-week / 302
+/articles-of-the-week/* / 302
 /opm / 302
 /opm/* / 302

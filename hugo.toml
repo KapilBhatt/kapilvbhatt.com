@@ -7,25 +7,16 @@ enableRobotsTXT = true
 buildFuture = true
 
 [params]
-  description = "Welcome to my corner of the internet. My thoughts on money, investing, and living well, and timeless ideas I return to."
+  description = "Welcome to my corner of the internet. My thoughts on living well, resilience, decisions, and money: managing it, investing it, and knowing what’s enough."
 
-# The links at the top and bottom of every page, in order.
-# bottomOnly keeps a link out of the top.
-# To add one, copy a block and change the name, address and weight.
-[[menus.main]]
-  name = "My posts"
-  pageRef = "/posts"
-  weight = 10
-[[menus.main]]
-  name = "Articles"
-  pageRef = "/articles"
-  weight = 20
-[[menus.main]]
-  name = "LinkedIn"
-  url = "https://www.linkedin.com/in/bhattkapil/"
-  weight = 90
-  [menus.main.params]
-    bottomOnly = true
+# The subscribe box on every page. Paste the address the email service gives the
+# form to send to. While action is empty the box is left off the site.
+[params.subscribe]
+  action = ""
+  field = "email_address"
+
+# Links for the top of every page go here later, each as a [[menus.main]] block
+# with a name and a url.
 
 [markup.goldmark.extensions]
   typographer = false

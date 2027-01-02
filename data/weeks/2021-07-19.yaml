@@ -1,9 +1,0 @@
-date: 2021-07-19
-articles:
-  - text: "A look at how Andreessen Horowitz [evaluates](https://a16z.com/2010/05/31/how-andreessen-horowitz-evaluates-ceos/) CEOs"
-    category: business-and-tech
-  - text: "Any investor needs [grounding in reality](https://buggyhuman.substack.com/p/oh-to-be-judged-by-reality) because their results are judged by one and only one metric i.e. their returns"
-    category: investing
-  - text: "While there is argument around the merits and demerits of passive vs active investing, here is a thesis on [how everyone will be an investor](https://ofdollarsanddata.com/we-are-all-investors-now/) in the future due to customized index investing"
-    category: investing
-    hide: index investing

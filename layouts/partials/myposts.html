@@ -1,0 +1,9 @@
+{{- /* My posts filed by subject, in the order of data/categories.yaml: a slice of (dict id, name, pages).
+       Dates only decide the order inside a subject. They are never shown. */ -}}
+{{- $mine := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- $out := slice -}}{{- $ids := slice -}}
+{{- range site.Data.categories }}{{ $c := . }}{{ $ids = $ids | append .id }}
+  {{- with where $mine "Params.subject" $c.id }}{{ $out = $out | append (dict "id" $c.id "name" $c.name "pages" .) }}{{ end }}
+{{- end -}}
+{{- with where $mine "Params.subject" "not in" $ids }}{{ $out = $out | append (dict "id" "more" "name" "Everything else" "pages" .) }}{{ end -}}
+{{- return $out -}}
